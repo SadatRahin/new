@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taka Note Detector</title>
+
+  <!-- Teachable Machine + TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Taka Note Detector</h1>
+
+    <section class="camera-card">
+      <div class="video-wrapper">
+        <video id="webcam" autoplay playsinline muted width="640" height="480"></video>
+        <canvas id="overlay" width="640" height="480"></canvas>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn">Start Camera</button>
+        <button id="stopBtn" disabled>Stop Camera</button>
+        <label for="probThreshold">Confidence threshold: <span id="thVal">0.60</span></label>
+        <input id="probThreshold" type="range" min="0" max="1" step="0.01" value="0.6" />
+      </div>
+    </section>
+
+    <section class="result-card">
+      <h2>Prediction</h2>
+      <div id="prediction" class="prediction">—</div>
+      <div id="confidence" class="confidence">Confidence: —</div>
+      <div id="history" class="history"></div>
+    </section>
+
+    <footer>
+      <small>Place the taka note clearly in front of the camera. Model files must be in <code>/public/model/</code>.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
